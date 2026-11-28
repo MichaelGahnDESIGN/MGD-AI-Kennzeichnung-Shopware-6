@@ -244,18 +244,76 @@ Vermutete Sicherheitslücken gehören nicht in ein öffentliches Issue. Der vert
 
 Alle öffentlichen Projekte: [github.com/MichaelGahnDESIGN](https://github.com/MichaelGahnDESIGN)
 
-## Lizenz und Impressum
+## Plugin-Icon – Version 2.2.0
 
-Das Plugin steht unter `GPL-2.0-or-later`. Siehe [LICENSE](LICENSE).
+Eigenes lokales Icon in der Shopware-Erweiterungsverwaltung. Die Grafik ist im Release-Paket enthalten; keine externen Bilddienste und keine neuen gespeicherten Daten. Vorhandene Funktionen und Einstellungen bleiben unverändert.
 
-Projekt und Quellcode: Michael Gahn DESIGN. Rechtliche Anbieterangaben stehen im [Impressum von Michael Gahn DESIGN](https://michael-gahn.de/impressum/).
+
+## Mehrere Bilder gemeinsam kennzeichnen (ab 0.1.6)
+
+1. Unter **Inhalte → Medien** die gewünschten Bilder über die Auswahlkästchen markieren.
+2. Rechts in der Seitenleiste **KI-Kennzeichnung** öffnen.
+3. Kennzeichnung, Position und Darstellung wählen. **Unverändert lassen** erhält den jeweiligen bisherigen Wert jedes Bildes.
+4. **Auf … Bilder anwenden** anklicken und die abschließende Anzahl gespeicherter und fehlgeschlagener Bilder prüfen.
+
+Die Auswahl gilt ausschließlich für markierte Bildmedien, nicht für alle Bilder eines Ordners. Ordner, Videos und andere Dateien werden übersprungen. „Keine sichtbare Kennzeichnung“ entfernt das sichtbare Label. Die oben in Shopware gewählte Sprache gilt auch für diese Änderungen; bestehende Übersetzungs- und Vererbungsregeln bleiben erhalten.
+
+Erforderlich ist das Shopware-Recht zum Bearbeiten von Medien. Die Anwendung liest jedes Bild vor dem Speichern frisch und ändert ausschließlich die gewählten MGD-Felder. Weitere Zusatzfelder bleiben erhalten. Bei einem Fehler werden die übrigen Bilder weiter verarbeitet. Es gibt keine automatische Rücknahme bereits erfolgreicher Änderungen. Prüfen Sie bei Fehlern die Auswahl und wiederholen Sie den Vorgang bei Bedarf; identische Werte können erneut angewendet werden. Gleichzeitige Änderungen derselben Medien durch andere Bearbeiter sollten vermieden werden.
+
+Die Einbindung wurde anhand des offiziellen Quellcodes von Shopware 6.6.10.27 und 6.7.15.1 geprüft. Automatische Verhaltenstests decken Filterung, Feldschutz, Berechtigungen, Sprache und Teilerfolge ab. Ein manueller Durchlauf in einer installierten Shopware-6.7.15.1-Administration steht noch aus. Ab 0.1.7 enthält das Release die fertig gebaute Administration. Nach dem nativen Plugin-Update genügt ein Neuladen des Browsers.
+
+## Fertige Upload-Pakete ab 0.1.7
+
+Das Release-ZIP enthält die aktuelle Administration für Shopware 6.6/6.7 und fertig kompilierte Storefront-Stile. ZIP unter „Meine Erweiterungen“ hochladen, das reguläre Update ausführen und die Administration neu laden. Ein eigener Administration- oder Theme-Build ist für dieses Plugin nicht mehr nötig. Shopwares nativer Updateablauf kopiert die fertigen Dateien und behandelt seine Caches. Sonderkonfigurationen mit deaktivierter Asset-Veröffentlichung oder vorgeschaltetem CDN müssen weiterhin betrieblich berücksichtigt werden.
+
+Der Knopf **Jetzt aktualisieren** verwendet dasselbe vollständige ZIP. Die Prüfung und Dateivorbereitung ersetzen weiterhin nicht den abschließenden nativen Updatevorgang. Auf dem Shopserver werden keine npm-Installation und kein Build gestartet.
+
+Für Entwickler: `python3 scripts/build-assets.py` baut mit Shopware CLI 0.15.12 und fest gepinnten Sass-Abhängigkeiten in temporären Verzeichnissen. Danach die erzeugten Dateien unter `src/Resources/public` mit versionieren. `python3 scripts/build-assets.py --check` prüft Quell- und Ausgabedateien gegen den Buildnachweis. Der ZIP-Build bricht bei veralteten Assets ab. GitHub CI baut zusätzlich unabhängig neu und vergleicht die Ausgabe. Der Test des fertigen JavaScript-Bundles prüft insbesondere die Registrierung der Bulk-Oberfläche.
+
+Die GitHub-Pipeline baut bei einer neuen Version auf `main` nach allen Prüfungen das fertige ZIP und veröffentlicht es direkt als Release. Bereits veröffentlichte Versionsnummern werden nicht überschrieben. GitHubs zusätzlicher Artefakt-Speicher wird dafür nicht benötigt.
+
+<!-- MGD-RELATED:START -->
+## Skill-Empfehlungen
+
+## Verwandte MGD Projekte
+
+<details><summary>Alle MGD-Skills und Werkzeuge anzeigen</summary>
+
+| Projekt | Befehl | Wofür |
+|---|---|---|
+| [MGD_Todo_SKILL](https://github.com/MichaelGahnDESIGN/MGD_Todo_SKILL) | `/todo` | Aufgabenliste in einer HTML-Datei, dazu /board, /wissen, /fragenkatalog, /prozesse |
+| [MGD_DEV_SKILL](https://github.com/MichaelGahnDESIGN/MGD_DEV_SKILL) | `/dev` | Release, Sync, Backup, Cleanup, Tests und Wissensdokumentation |
+| [MGD_Autopilot_SKILL](https://github.com/MichaelGahnDESIGN/MGD_Autopilot_SKILL) | `/autopilot` | Projektziele sicher unbeaufsichtigt abarbeiten |
+| [MGD_Backup_SKILL](https://github.com/MichaelGahnDESIGN/MGD_Backup_SKILL) | `/backup` | Backups lokal, NAS und Cloud mit Prüfsummen |
+| [MGD_AI-Thread](https://github.com/MichaelGahnDESIGN/MGD_AI-Thread) | `/thread` | Ehrliche Übergabe, bevor das Kontextfenster voll ist |
+| [MGD_ProjectClean_SKILL](https://github.com/MichaelGahnDESIGN/MGD_ProjectClean_SKILL) | `/projectclean` | Abschluss und Aufräumen: Version, Tests, Commit, Doku, Backup |
+| [MGD_Living-Documentation](https://github.com/MichaelGahnDESIGN/MGD_Living-Documentation) | `/doku` | Lebendige Dokumentation: keine Entscheidung geht verloren |
+| [MGD_BugReport_SKILL](https://github.com/MichaelGahnDESIGN/MGD_BugReport_SKILL) | `/bugreport` | Handbuch für Bug-Reports, Feedback und QA in Apps |
+| [MGD_AI-PlayTest_SKILL](https://github.com/MichaelGahnDESIGN/MGD_AI-PlayTest_SKILL) | `/playtest` | Test aus Nutzerperspektive für KI-gebaute Funktionen |
+| [MGD_AI-Testaccount_SKILL](https://github.com/MichaelGahnDESIGN/MGD_AI-Testaccount_SKILL) | `/testaccount` | Testkonten per Plus-Adresse mit klaren Sicherheitsregeln |
+| [MGD_Software-Updater_SKILL](https://github.com/MichaelGahnDESIGN/MGD_Software-Updater_SKILL) | `/software-updater` | Update-Systeme planen und umsetzen |
+| [MGD_Divi5-Dev_SKILL](https://github.com/MichaelGahnDESIGN/MGD_Divi5-Dev_SKILL) | `/divi` | WordPress und Divi 5: Animationen, Plugins, Child-Themes |
+| [MGD_JTL-OPC_SKILL](https://github.com/MichaelGahnDESIGN/MGD_JTL-OPC_SKILL) | `/jtl-opc` | JTL-Shop-5-Seiten im OnPage Composer automatisch befüllen |
+| [MGD-SEO](https://github.com/MichaelGahnDESIGN/MGD-SEO) | `/seo` | SEO-Skill mit lokalem Prüfkern |
+| [MGD-Motion-Graphics-Video-Skill](https://github.com/MichaelGahnDESIGN/MGD-Motion-Graphics-Video-Skill) | `/mgd-video` | Reels, YouTube, Werbefilme und Animationen |
+| [MGD-Foundry-VTT_Skill](https://github.com/MichaelGahnDESIGN/MGD-Foundry-VTT_Skill) | `/vttl-notizbuch` | Foundry VTT und D&D-Notizbücher |
+| [MGD_AI-Basic-Projektordner_TOOL](https://github.com/MichaelGahnDESIGN/MGD_AI-Basic-Projektordner_TOOL) | `Vorlage` | Projektordner für ChatGPT Codex, Cowork und Claude Code |
+| [MGD_Docker_Projektbuilder](https://github.com/MichaelGahnDESIGN/MGD_Docker_Projektbuilder) | `Generator` | Docker-Plattform-Gerüste aus sechs Fragen |
+| [MGD_Claude-Codex_MCP](https://github.com/MichaelGahnDESIGN/MGD_Claude-Codex_MCP) | `MCP` | Lokales MCP für Aufgaben, Chat und Übergaben zwischen KI-Agenten |
+
+</details>
+
+Mit `/skill-update` (im Todo-Skill) holst du alle lokal installierten MGD-Skills auf den neuesten Stand.
+<!-- MGD-RELATED:END -->
+
+Alle MGD-Plugins für WordPress, Shopware, JTL und Shopify findest du im Katalog: [theme.michael-gahn.de/plugins](https://theme.michael-gahn.de/plugins).
 
 <!-- MGD-LEGAL -->
 ---
 
 ## Lizenz
 
-Dieses Projekt steht unter der [GNU GPL v2 oder neuer](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html). Den vollständigen Text enthält die Datei [LICENSE](LICENSE).
+Dieses Projekt steht unter der [GPL-2.0-or-later](https://www.gnu.org/licenses/gpl-2.0.html). Den vollständigen Text enthält die Datei [LICENSE](LICENSE).
 
 ## Impressum
 
@@ -289,31 +347,3 @@ Deutschland
 Tel.: +49 (0) 151 59156639  
 E-Mail: Anfrage@Michael-Gahn.de
 <!-- /MGD-LEGAL -->
-
-## Plugin-Icon – Version 2.2.0
-
-Eigenes lokales Icon in der Shopware-Erweiterungsverwaltung. Die Grafik ist im Release-Paket enthalten; keine externen Bilddienste und keine neuen gespeicherten Daten. Vorhandene Funktionen und Einstellungen bleiben unverändert.
-
-
-## Mehrere Bilder gemeinsam kennzeichnen (ab 0.1.6)
-
-1. Unter **Inhalte → Medien** die gewünschten Bilder über die Auswahlkästchen markieren.
-2. Rechts in der Seitenleiste **KI-Kennzeichnung** öffnen.
-3. Kennzeichnung, Position und Darstellung wählen. **Unverändert lassen** erhält den jeweiligen bisherigen Wert jedes Bildes.
-4. **Auf … Bilder anwenden** anklicken und die abschließende Anzahl gespeicherter und fehlgeschlagener Bilder prüfen.
-
-Die Auswahl gilt ausschließlich für markierte Bildmedien, nicht für alle Bilder eines Ordners. Ordner, Videos und andere Dateien werden übersprungen. „Keine sichtbare Kennzeichnung“ entfernt das sichtbare Label. Die oben in Shopware gewählte Sprache gilt auch für diese Änderungen; bestehende Übersetzungs- und Vererbungsregeln bleiben erhalten.
-
-Erforderlich ist das Shopware-Recht zum Bearbeiten von Medien. Die Anwendung liest jedes Bild vor dem Speichern frisch und ändert ausschließlich die gewählten MGD-Felder. Weitere Zusatzfelder bleiben erhalten. Bei einem Fehler werden die übrigen Bilder weiter verarbeitet. Es gibt keine automatische Rücknahme bereits erfolgreicher Änderungen. Prüfen Sie bei Fehlern die Auswahl und wiederholen Sie den Vorgang bei Bedarf; identische Werte können erneut angewendet werden. Gleichzeitige Änderungen derselben Medien durch andere Bearbeiter sollten vermieden werden.
-
-Die Einbindung wurde anhand des offiziellen Quellcodes von Shopware 6.6.10.27 und 6.7.15.1 geprüft. Automatische Verhaltenstests decken Filterung, Feldschutz, Berechtigungen, Sprache und Teilerfolge ab. Ein manueller Durchlauf in einer installierten Shopware-6.7.15.1-Administration steht noch aus. Ab 0.1.7 enthält das Release die fertig gebaute Administration. Nach dem nativen Plugin-Update genügt ein Neuladen des Browsers.
-
-## Fertige Upload-Pakete ab 0.1.7
-
-Das Release-ZIP enthält die aktuelle Administration für Shopware 6.6/6.7 und fertig kompilierte Storefront-Stile. ZIP unter „Meine Erweiterungen“ hochladen, das reguläre Update ausführen und die Administration neu laden. Ein eigener Administration- oder Theme-Build ist für dieses Plugin nicht mehr nötig. Shopwares nativer Updateablauf kopiert die fertigen Dateien und behandelt seine Caches. Sonderkonfigurationen mit deaktivierter Asset-Veröffentlichung oder vorgeschaltetem CDN müssen weiterhin betrieblich berücksichtigt werden.
-
-Der Knopf **Jetzt aktualisieren** verwendet dasselbe vollständige ZIP. Die Prüfung und Dateivorbereitung ersetzen weiterhin nicht den abschließenden nativen Updatevorgang. Auf dem Shopserver werden keine npm-Installation und kein Build gestartet.
-
-Für Entwickler: `python3 scripts/build-assets.py` baut mit Shopware CLI 0.15.12 und fest gepinnten Sass-Abhängigkeiten in temporären Verzeichnissen. Danach die erzeugten Dateien unter `src/Resources/public` mit versionieren. `python3 scripts/build-assets.py --check` prüft Quell- und Ausgabedateien gegen den Buildnachweis. Der ZIP-Build bricht bei veralteten Assets ab. GitHub CI baut zusätzlich unabhängig neu und vergleicht die Ausgabe. Der Test des fertigen JavaScript-Bundles prüft insbesondere die Registrierung der Bulk-Oberfläche.
-
-Die GitHub-Pipeline baut bei einer neuen Version auf `main` nach allen Prüfungen das fertige ZIP und veröffentlicht es direkt als Release. Bereits veröffentlichte Versionsnummern werden nicht überschrieben. GitHubs zusätzlicher Artefakt-Speicher wird dafür nicht benötigt.
