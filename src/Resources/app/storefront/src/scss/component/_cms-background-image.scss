@@ -11,8 +11,8 @@
     &--height-640 { min-height: 640px; }
 
     &--fallback-neutral-light { background: #f0f2f5; }
-    &--fallback-neutral-dark { background: #20252b; }
-    &--fallback-brand { background: #0870ff; }
+    &--fallback-neutral-dark { background: #242424; }
+    &--fallback-brand { background: #b3121f; }
 
     // Der vorhandene Badge-Rahmen aus der Standardintegration füllt den Slot.
     > .mgd-ai-labeled-media {

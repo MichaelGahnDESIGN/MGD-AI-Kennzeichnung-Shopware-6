@@ -6,7 +6,7 @@ Shopware.Module.register('mgd-ai-settings', {
     name: 'MGD AI Image Labels',
     title: 'mgd-ai-image-labels.settings.title',
     description: 'mgd-ai-image-labels.settings.description',
-    color: '#0870ff',
+    color: '#b3121f',
     icon: 'regular-sparkles',
     routes: {
         index: {
