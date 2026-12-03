@@ -1,5 +1,9 @@
 # Änderungsprotokoll
 
+## [2.5.5] - noch nicht veröffentlicht
+
+- Farben nur noch in Schwarz, Weiß und Rot.
+
 ## [2.5.4] - 2026-12-03
 
 - Ruhigeres MGD-Design ohne KI-Look, eigene Primärfarbe auf Knöpfen und Links hell und dunkel lesbar (Baukasten 1.21.9).
