@@ -21,6 +21,8 @@
             <argument>MGD AI Kennzeichnung</argument>
             <argument>plugin-ki-kennzeichnung-shopware</argument>
             <argument>false</argument>
+            <!-- eigener Reiter "Lizenzen" (Theme) -->
+            <call method="setOwnPro"><argument>false</argument></call>
         </service>
         <!-- tägliche Aktiv-Meldung, Shopware hat keinen WP-Cron -->
         <service id="MGDAIImageLabels\Kit\Platform\Shopware\PingTask">

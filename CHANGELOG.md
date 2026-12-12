@@ -1,5 +1,9 @@
 # Änderungsprotokoll
 
+## [2.5.6] - 2026-12-12
+
+- Gemeinsamer MGD-Baukasten 1.23.0: kleine Verbesserungen bei der Konto-Verbindung und bei Link-Farben im Admin. Dein Shop (das, was Kunden sehen) ändert sich nicht.
+
 ## [2.5.5] - 2026-12-03
 
 - Farben nur noch in Schwarz, Weiß und Rot.
