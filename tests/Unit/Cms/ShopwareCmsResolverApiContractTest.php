@@ -15,7 +15,7 @@ use Shopware\Core\TestBootstrapper;
  * Schützt den recherchierten Resolver-Vertrag der beiden Zielversionen.
  *
  * Die Prüfsummen stammen aus den unveränderten offiziellen Shopware-Tags
- * v6.6.10.22, v6.6.10.27, v6.7.13.0 und v6.7.17.0. Pro Lauf wird nur die tatsächlich
+ * v6.6.10.22, v6.6.10.33, v6.7.13.0 und v6.7.17.0. Pro Lauf wird nur die tatsächlich
  * installierte Linie geprüft. Erst Task 13 führt diesen Test in zwei getrennten
  * Shopware-Kerneln aus; dieser Test behauptet keinen lokalen Doppellauf.
  */
@@ -29,10 +29,10 @@ final class ShopwareCmsResolverApiContractTest extends TestCase
             'mediaDefinition' => 'fcb0a5cdfb373ec8ea9a0620ef6738520de66e8ecf7a1cda8dad3ab04ababd4a',
             'testBootstrapper' => '39f26f8f84cc6dbed932dad70ebacb8df4876dc097ae7a04be69b988af77d3f9',
         ],
-        '6.6.10.27' => [
+        '6.6.10.33' => [
             'interface' => '024f0d30f34aeb6038c71bf1815c5e1b9bc4dc6b6b55e79a65dd20a78bfe4152',
             'criteria' => '941db3c05ec139f0ceb18eee622dfc8fa0bc64ea751410f4925d4790d1bdd0ea',
-            'mediaDefinition' => 'fcb0a5cdfb373ec8ea9a0620ef6738520de66e8ecf7a1cda8dad3ab04ababd4a',
+            'mediaDefinition' => 'e44a2b7a795bd852047f6f78c9ee0c8b66278e21df4a89768d0a89044866e11a',
             'testBootstrapper' => '39f26f8f84cc6dbed932dad70ebacb8df4876dc097ae7a04be69b988af77d3f9',
         ],
         '6.7.13.0' => [

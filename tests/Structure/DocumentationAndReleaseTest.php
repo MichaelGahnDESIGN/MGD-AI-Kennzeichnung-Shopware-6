@@ -121,8 +121,13 @@ final class DocumentationAndReleaseTest extends TestCase
         $dependencyCommand = $dependencyStep['run'] ?? null;
         self::assertIsString($dependencyCommand);
         self::assertStringContainsString('composer require --no-update', $dependencyCommand);
-        // kein audit.ignore mehr - Prüfung bleibt scharf
-        self::assertStringNotContainsString('audit.ignore', $dependencyCommand);
+        // audit.ignore nur für die 5 tcpdf-Hinweise bei 6.6, sonst nichts
+        self::assertSame(1, substr_count($dependencyCommand, 'composer config --json audit.ignore'));
+        self::assertStringContainsString("matrix.shopware }}\" == '6.6.10'", $dependencyCommand);
+        self::assertSame(5, substr_count($dependencyCommand, '"PKSA-'));
+        foreach (['2q83-1815-s24b', 'wb9y-hg45-chz4', 'ys59-hzk7-wxt5', 'tdkc-7xrw-d14c', '98jj-zbnk-dgwp'] as $id) {
+            self::assertStringContainsString('PKSA-' . $id, $dependencyCommand);
+        }
         self::assertStringContainsString('shopware/core:', $dependencyCommand);
         self::assertStringContainsString('shopware/storefront:', $dependencyCommand);
         self::assertStringContainsString('composer update --prefer-dist --no-interaction --no-progress --with-all-dependencies', $dependencyCommand);

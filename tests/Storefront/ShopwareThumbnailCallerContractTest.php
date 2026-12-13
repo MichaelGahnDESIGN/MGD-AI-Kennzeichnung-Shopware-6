@@ -43,7 +43,7 @@ final class ShopwareThumbnailCallerContractTest extends TestCase
                 'shipping-method-image-thumbnails',
             ],
         ],
-        '6.6.10.27' => [
+        '6.6.10.33' => [
             'thumbnailSha256' => '8080a1849dd029fbe479cbfaf747f7d26c46c6f535e17ef0f0cea4201093a0ab',
             'calls' => 27,
             'names' => [

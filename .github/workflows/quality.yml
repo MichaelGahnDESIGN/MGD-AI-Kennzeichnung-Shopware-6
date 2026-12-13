@@ -92,11 +92,19 @@ jobs:
               run: |
                   # Die Quellcode-Vertragstests prüfen exakt diese dokumentierten Tags.
                   case "${{ matrix.shopware }}" in
-                      '6.6.10') shopware_constraint='6.6.10.27' ;;
+                      '6.6.10') shopware_constraint='6.6.10.33' ;;
                       '6.7') shopware_constraint='6.7.17.0' ;;
                       *) echo 'Unbekannte Shopware-Linie.' >&2; exit 1 ;;
                   esac
                   composer config platform.php "${{ matrix.php }}"
+                  # Shopware 6.6.10.32+ zieht tecnickcom/tcpdf, und dafür gibt es
+                  # keine Version ohne Hinweis. tcpdf kommt aus dem Shopware Core,
+                  # steckt nicht im Plugin und wird nicht ausgeliefert. Nur diese
+                  # 5 Hinweise sind erlaubt (Freigabe Michael), nur für 6.6.
+                  if [[ "${{ matrix.shopware }}" == '6.6.10' ]]; then
+                      composer config --json audit.ignore \
+                          '{"PKSA-2q83-1815-s24b":"tcpdf aus Shopware Core 6.6, nur CI-Test, nicht ausgeliefert","PKSA-wb9y-hg45-chz4":"tcpdf aus Shopware Core 6.6, nur CI-Test, nicht ausgeliefert","PKSA-ys59-hzk7-wxt5":"tcpdf aus Shopware Core 6.6, nur CI-Test, nicht ausgeliefert","PKSA-tdkc-7xrw-d14c":"tcpdf aus Shopware Core 6.6, nur CI-Test, nicht ausgeliefert","PKSA-98jj-zbnk-dgwp":"tcpdf aus Shopware Core 6.6, nur CI-Test, nicht ausgeliefert"}'
+                  fi
                   composer require --no-update \
                       "shopware/core:${shopware_constraint}" \
                       "shopware/storefront:${shopware_constraint}"
