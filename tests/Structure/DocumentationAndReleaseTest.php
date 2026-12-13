@@ -121,12 +121,10 @@ final class DocumentationAndReleaseTest extends TestCase
         $dependencyCommand = $dependencyStep['run'] ?? null;
         self::assertIsString($dependencyCommand);
         self::assertStringContainsString('composer require --no-update', $dependencyCommand);
+        // kein audit.ignore mehr - Prüfung bleibt scharf
+        self::assertStringNotContainsString('audit.ignore', $dependencyCommand);
         self::assertStringContainsString('shopware/core:', $dependencyCommand);
         self::assertStringContainsString('shopware/storefront:', $dependencyCommand);
-        self::assertStringContainsString("matrix.shopware }}\" == '6.7'", $dependencyCommand);
-        self::assertStringContainsString('composer config --json audit.ignore', $dependencyCommand);
-        self::assertStringContainsString('PKSA-p9gd-j6gr-6f9t', $dependencyCommand);
-        self::assertStringContainsString('liefert vendor nicht aus', $dependencyCommand);
         self::assertStringContainsString('composer update --prefer-dist --no-interaction --no-progress --with-all-dependencies', $dependencyCommand);
 
         self::assertSame(

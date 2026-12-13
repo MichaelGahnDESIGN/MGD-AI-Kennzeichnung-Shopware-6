@@ -92,15 +92,16 @@ final class ShopwareThumbnailCallerContractTest extends TestCase
                 'shipping-method-image-thumbnails',
             ],
         ],
-        '6.7.14.2' => [
-            'thumbnailSha256' => '2ab633c06b67020f3ec0f1fb7a6529cb96ba91879447d19cdec9df039d85f923',
-            'calls' => 24,
+        '6.7.17.0' => [
+            'thumbnailSha256' => '356ef8c946cc0ca0b6b85c36bf7d43d5b6889475fcc5a9e0b0c0ea9405b2adf2',
+            'calls' => 25,
             'names' => [
                 'cms-block-background',
                 'cms-element-vimeo-video__placeholder',
                 'cms-element-youtube-video__placeholder',
                 'cms-image-slider-thumbnails',
                 'cms-image-thumbnails',
+                'cms-section-background', // neu seit 6.7.15 - Section Hintergrundbild
                 'configurator-option-img-thumbnails',
                 'footer-payment-image-thumbnails',
                 'footer-shipping-image-thumbnails',
