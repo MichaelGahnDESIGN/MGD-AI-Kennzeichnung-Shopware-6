@@ -50,7 +50,7 @@ final class DisplayConfigurationConfigXmlTest extends TestCase
         $this->assertSelectField($elements['theme'], DisplayConfiguration::DEFAULT_THEME, $this->enumValues(LabelTheme::cases()));
         $this->assertSelectField($elements['language'], DisplayConfiguration::DEFAULT_LANGUAGE, $this->enumValues(LabelLanguage::cases()));
 
-        foreach ($cards as $rawCard) {
+        foreach ($this->flattenCards($cards) as $rawCard) {
             $card = $this->stringKeyedArray($rawCard);
             $title = $card['title'] ?? null;
             self::assertIsArray($title);
@@ -125,6 +125,28 @@ final class DisplayConfigurationConfigXmlTest extends TestCase
     }
 
     /**
+     * Ab Shopware 6.7.17 liefert der Reader Tabs mit "cards" statt direkter Karten.
+     *
+     * @param array<mixed> $cards Roh-Ergebnis des ConfigReaders.
+     *
+     * @return list<mixed> Karten mit "elements", egal welche Shopware-Version.
+     */
+    private function flattenCards(array $cards): array
+    {
+        $flat = [];
+
+        foreach ($cards as $entry) {
+            if (is_array($entry) && isset($entry['cards']) && is_array($entry['cards'])) {
+                array_push($flat, ...array_values($entry['cards']));
+                continue;
+            }
+            $flat[] = $entry;
+        }
+
+        return $flat;
+    }
+
+    /**
      * @param array<mixed> $cards Shopwares geparste Karten.
      *
      * @return array<string, array<string, mixed>> Elemente nach ihrem Konfigurationsnamen.
@@ -133,7 +155,7 @@ final class DisplayConfigurationConfigXmlTest extends TestCase
     {
         $elements = [];
 
-        foreach ($cards as $rawCard) {
+        foreach ($this->flattenCards($cards) as $rawCard) {
             $card = $this->stringKeyedArray($rawCard);
             $cardElements = $card['elements'] ?? null;
             self::assertIsArray($cardElements);
