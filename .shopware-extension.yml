@@ -1,5 +1,5 @@
 build:
-  shopwareVersionConstraint: "6.6.10.33"
+  shopwareVersionConstraint: "6.6.10.27"
   zip:
     assets:
       enable_es_build_for_admin: true
