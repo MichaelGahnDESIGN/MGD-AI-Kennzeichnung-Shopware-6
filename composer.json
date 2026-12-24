@@ -2,7 +2,7 @@
   "name": "michaelgahn-design/mgd-ai-kennzeichnung-shopware-6",
   "description": "Transparente und barrierefreie KI-Bildkennzeichnungen für Shopware 6.",
   "type": "shopware-platform-plugin",
-  "license": "proprietary",
+  "license": "GPL-2.0-or-later",
   "authors": [
     {
       "name": "Michael Gahn DESIGN",
@@ -47,7 +47,7 @@
       "de-DE": "https://github.com/MichaelGahnDESIGN/MGD-AI-Kennzeichnung-Shopware-6/blob/main/SECURITY.md",
       "en-GB": "https://github.com/MichaelGahnDESIGN/MGD-AI-Kennzeichnung-Shopware-6/blob/main/SECURITY.md"
     },
-    "mgd-release-version": "2.5.9",
+    "mgd-release-version": "2.5.10",
     "plugin-icon": "src/Resources/config/plugin.png"
   },
   "config": {
